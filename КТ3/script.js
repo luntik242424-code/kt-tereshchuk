@@ -1,18 +1,18 @@
 // Калькулятор стоимости
-const calculatorForm = document.querySelector('#calculator-form');
+const calculator = document.querySelector('#calculator-form');
 const hoursInput = document.querySelector('#hours');
-const rateSelect = document.querySelector('#rate');
+const rate = document.querySelector('#rate');
 const total = document.querySelector('#total');
 const calculatorMessage = document.querySelector('#calculator-message');
 
-calculatorForm.addEventListener('submit', function (event) {
+calculator.addEventListener('submit', function (event) {
     event.preventDefault();
     const hours = Number(hoursInput.value);
-    const price = Number(rateSelect.value);
+    const price = Number(rate.value);
 
     if (hoursInput.value === '' || !Number.isInteger(hours) || hours < 1 || hours > 100) {
-        total.textContent = '— ₽';
-        calculatorMessage.textContent = 'Введи целое число часов от 1 до 100.';
+        total.textContent = 'не рассчитано';
+        calculatorMessage.textContent = 'Введите целое число часов от 1 до 100.';
         hoursInput.setAttribute('aria-invalid', 'true');
         hoursInput.focus();
         return;
@@ -20,16 +20,16 @@ calculatorForm.addEventListener('submit', function (event) {
 
     hoursInput.removeAttribute('aria-invalid');
     total.textContent = (hours * price).toLocaleString('ru-RU') + ' ₽';
-    calculatorMessage.textContent = hours + ' ч × ' + price.toLocaleString('ru-RU') + ' ₽ / час';
+    calculatorMessage.textContent = hours + ' ч по ' + price.toLocaleString('ru-RU') + ' ₽ за час.';
 });
 
-calculatorForm.addEventListener('input', function () {
-    total.textContent = '— ₽';
-    calculatorMessage.textContent = 'Нажми «Рассчитать», чтобы обновить стоимость.';
+calculator.addEventListener('input', function () {
+    total.textContent = 'не рассчитано';
+    calculatorMessage.textContent = 'Нажмите «Рассчитать», чтобы обновить стоимость.';
     hoursInput.removeAttribute('aria-invalid');
 });
 
-// Аккордеон FAQ
+// Частые вопросы
 const questions = document.querySelectorAll('.faq-question');
 
 questions.forEach(function (question) {
@@ -38,29 +38,26 @@ questions.forEach(function (question) {
 
         questions.forEach(function (item) {
             item.setAttribute('aria-expanded', 'false');
-            item.closest('.faq-item').classList.remove('open');
-            document.querySelector('#' + item.getAttribute('aria-controls')).setAttribute('aria-hidden', 'true');
+            document.querySelector('#' + item.getAttribute('aria-controls')).hidden = true;
         });
 
         if (!wasOpen) {
             question.setAttribute('aria-expanded', 'true');
-            question.closest('.faq-item').classList.add('open');
-            document.querySelector('#' + question.getAttribute('aria-controls')).setAttribute('aria-hidden', 'false');
+            document.querySelector('#' + question.getAttribute('aria-controls')).hidden = false;
         }
     });
 });
 
-// Переключение слайдов
+// Переключение фотографий
 const slides = document.querySelectorAll('.slide');
-const slideCaption = document.querySelector('#slide-caption');
-const slideNames = ['Комната записи', 'Микшерный пульт', 'Микрофон и оборудование'];
+const caption = document.querySelector('#slide-caption');
 let currentSlide = 0;
 
 function showSlide() {
     slides.forEach(function (slide, index) {
         slide.hidden = index !== currentSlide;
     });
-    slideCaption.textContent = '0' + (currentSlide + 1) + ' / 03 — ' + slideNames[currentSlide];
+    caption.textContent = 'Фото ' + (currentSlide + 1) + ' из ' + slides.length + '. ' + slides[currentSlide].alt;
 }
 
 document.querySelector('#next').addEventListener('click', function () {
@@ -79,13 +76,13 @@ document.querySelector('#previous').addEventListener('click', function () {
     showSlide();
 });
 
-// Переворот карточек: наведение, касание и клавиатура
+// Переворот карточек по нажатию или с клавиатуры
 const cards = document.querySelectorAll('.service-card');
 
 cards.forEach(function (card) {
     card.addEventListener('click', function () {
-        card.classList.toggle('flipped');
-        card.setAttribute('aria-pressed', card.classList.contains('flipped'));
+        const flipped = card.classList.toggle('flipped');
+        card.setAttribute('aria-pressed', flipped);
     });
     card.addEventListener('blur', function () {
         card.classList.remove('flipped');
@@ -93,27 +90,22 @@ cards.forEach(function (card) {
     });
 });
 
-// Открытие меню
+// Раскрывающееся меню
 const menuButton = document.querySelector('.menu-button');
 const menu = document.querySelector('#menu');
-const menuLinks = document.querySelectorAll('#menu a');
 
 function closeMenu() {
     menu.classList.remove('open');
-    menuButton.classList.remove('active');
     menuButton.setAttribute('aria-expanded', 'false');
 }
 
 menuButton.addEventListener('click', function () {
     const isOpen = menu.classList.toggle('open');
-    menuButton.classList.toggle('active', isOpen);
     menuButton.setAttribute('aria-expanded', isOpen);
 });
 
-menuLinks.forEach(function (link) {
-    link.addEventListener('click', function () {
-        closeMenu();
-    });
+document.querySelectorAll('#menu a').forEach(function (link) {
+    link.addEventListener('click', closeMenu);
 });
 
 document.addEventListener('keydown', function (event) {
@@ -129,7 +121,7 @@ document.addEventListener('click', function (event) {
     }
 });
 
-// Проверка демонстрационной формы
+// Демонстрационная форма
 const contactForm = document.querySelector('#contact-form');
 const nameInput = document.querySelector('#name');
 const emailInput = document.querySelector('#email');
@@ -141,20 +133,16 @@ contactForm.addEventListener('submit', function (event) {
     emailInput.removeAttribute('aria-invalid');
 
     if (nameInput.value.trim().length < 2) {
-        contactMessage.textContent = 'Укажи имя: не менее двух символов, кроме пробелов.';
+        contactMessage.textContent = 'Введите имя: не менее двух символов, кроме пробелов.';
         nameInput.setAttribute('aria-invalid', 'true');
         nameInput.focus();
-        return;
-    }
-
-    if (emailInput.value.trim() === '' || !emailInput.validity.valid) {
-        contactMessage.textContent = 'Укажи корректный email, например you@example.com.';
+    } else if (emailInput.value.trim() === '' || !emailInput.validity.valid) {
+        contactMessage.textContent = 'Введите корректный email, например you@example.com.';
         emailInput.setAttribute('aria-invalid', 'true');
         emailInput.focus();
-        return;
+    } else {
+        contactMessage.textContent = 'Поля заполнены верно. Это демонстрационная форма: данные не отправлены.';
     }
-
-    contactMessage.textContent = 'Всё заполнено верно! Это демо: данные не отправлены, бронь не создана.';
 });
 
 contactForm.addEventListener('input', function () {

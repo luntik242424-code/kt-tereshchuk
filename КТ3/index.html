@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Учебный сайт студии звукозаписи NOISE ROOM. Услуги, фотографии и калькулятор стоимости записи.">
+    <meta name="theme-color" content="#0B0B0D">
+    <title>NOISE ROOM — студия звукозаписи</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+    <header class="header" id="home">
+        <div class="container header-inner">
+            <a class="logo" href="#home">NOISE ROOM</a>
+            <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">
+                Меню
+                <span class="menu-icon" aria-hidden="true"></span>
+            </button>
+            <nav class="menu" id="menu" aria-label="Основная навигация">
+                <a href="#home">Главная</a>
+                <a href="#services">Услуги</a>
+                <a href="#studio">Студия</a>
+                <a href="#prices">Цены</a>
+                <a href="#faq">FAQ</a>
+                <a href="#contacts">Контакты</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="container">
+        <section class="hero section" aria-labelledby="hero-title">
+            <div>
+                <h1 id="hero-title">NOISE ROOM — студия звукозаписи</h1>
+                <p>В студии можно записать вокал, свести трек и подготовить музыку к выпуску. Выберите формат записи в зависимости от своих задач и рассчитайте стоимость сессии.</p>
+                <a class="button" href="#contacts">Записаться в студию</a>
+            </div>
+            <img src="images/room.jpg" alt="Комната звукозаписи с микшерным пультом" width="1800" height="1351" fetchpriority="high">
+        </section>
+
+        <section class="section" id="services" aria-labelledby="services-title">
+            <h2 id="services-title">Услуги студии</h2>
+            <p class="section-text">Наведите курсор на карточку или нажмите на неё, чтобы прочитать описание. С клавиатуры используйте Tab и Enter или пробел.</p>
+            <div class="cards">
+                <button class="service-card" type="button" aria-label="Запись вокала: подробности" aria-pressed="false">
+                    <span class="card-inner">
+                        <span class="card-front">
+                            <img src="images/microphone.jpg" alt="Студийный микрофон" loading="lazy" width="1400" height="934">
+                            <span class="card-title">Запись вокала</span>
+                        </span>
+                        <span class="card-back">
+                            <span class="card-title">Запись вокала</span>
+                            <span>Запись основного вокала, бэк-вокала и дополнительных дублей на готовую инструментальную дорожку.</span>
+                            <strong>От 2 000 ₽ за час</strong>
+                        </span>
+                    </span>
+                </button>
+                <button class="service-card" type="button" aria-label="Сведение трека: подробности" aria-pressed="false">
+                    <span class="card-inner">
+                        <span class="card-front">
+                            <img src="images/console.jpg" alt="Микшерный пульт" loading="lazy" width="1600" height="1067">
+                            <span class="card-title">Сведение трека</span>
+                        </span>
+                        <span class="card-back">
+                            <span class="card-title">Сведение трека</span>
+                            <span>Обработка записанных дорожек и настройка баланса между вокалом и инструментами, чтобы они звучали вместе.</span>
+                            <strong>От 5 000 ₽ за трек</strong>
+                        </span>
+                    </span>
+                </button>
+                <button class="service-card" type="button" aria-label="Мастеринг: подробности" aria-pressed="false">
+                    <span class="card-inner">
+                        <span class="card-front">
+                            <img src="images/studio.jpg" alt="Микрофон и клавишные инструменты" loading="lazy" width="788" height="1400">
+                            <span class="card-title">Мастеринг</span>
+                        </span>
+                        <span class="card-back">
+                            <span class="card-title">Мастеринг</span>
+                            <span>Финальная работа с громкостью и частотным балансом готового микса перед публикацией музыкального релиза.</span>
+                            <strong>От 2 500 ₽ за трек</strong>
+                        </span>
+                    </span>
+                </button>
+            </div>
+        </section>
+
+        <section class="section" id="studio" aria-labelledby="studio-title">
+            <div class="about">
+                <img src="images/console.jpg" alt="Студийное оборудование в спокойном освещении" loading="lazy" width="1600" height="1067">
+                <div>
+                    <h2 id="studio-title">Атмосфера студии</h2>
+                    <p>Во время записи важно слышать детали и спокойно работать над исполнением. Студийная обстановка помогает сосредоточиться на музыке, попробовать несколько вариантов и выбрать подходящий дубль.</p>
+                    <p>На фотографиях показаны примеры пространства и оборудования для записи.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="process-title">
+            <h2 id="process-title">Как проходит работа</h2>
+            <div class="steps">
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <h3>Выбор услуги</h3>
+                    <p>Определите, нужна ли вам запись, сведение или мастеринг.</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <h3>Бронирование</h3>
+                    <p>Согласуйте время и длительность сессии, подготовьте материал.</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <h3>Запись</h3>
+                    <p>Запишите партии и выберите удачные дубли для дальнейшей обработки.</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <h3>Готовый результат</h3>
+                    <p>Получите материал для следующего этапа работы или выпуска трека.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="gallery-title">
+            <h2 id="gallery-title">Фотографии студии</h2>
+            <div class="slider" aria-label="Галерея фотографий">
+                <img class="slide" src="images/room.jpg" alt="Комната записи" loading="lazy" width="1800" height="1351">
+                <img class="slide" src="images/console.jpg" alt="Микшерный пульт" loading="lazy" width="1600" height="1067" hidden>
+                <img class="slide" src="images/studio.jpg" alt="Микрофон и студийное оборудование" loading="lazy" width="788" height="1400" hidden>
+                <div class="slider-controls">
+                    <button id="previous" type="button">Назад</button>
+                    <p id="slide-caption" aria-live="polite">Фото 1 из 3. Комната записи</p>
+                    <button id="next" type="button">Вперёд</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="prices" aria-labelledby="prices-title">
+            <h2 id="prices-title">Тарифы и стоимость</h2>
+            <p class="section-text">Цены приведены для учебного проекта. Калькулятор считает стоимость записи по часам, а сведение и мастеринг оплачиваются отдельно.</p>
+            <div class="cards">
+                <div class="price-card">
+                    <h3>Запись вокала</h3>
+                    <p class="price">2 000 ₽ за час</p>
+                    <p>Для самостоятельной записи подготовленного материала.</p>
+                    <a href="#calculator-form">Рассчитать стоимость</a>
+                </div>
+                <div class="price-card">
+                    <h3>Запись с инженером</h3>
+                    <p class="price">3 000 ₽ за час</p>
+                    <p>Для записи с помощью специалиста по звуку.</p>
+                    <a href="#calculator-form">Рассчитать стоимость</a>
+                </div>
+                <div class="price-card">
+                    <h3>Расширенная сессия</h3>
+                    <p class="price">4 000 ₽ за час</p>
+                    <p>Для работы с вокалом и инструментальными партиями.</p>
+                    <a href="#calculator-form">Рассчитать стоимость</a>
+                </div>
+            </div>
+            <form class="calculator" id="calculator-form" novalidate>
+                <h3>Калькулятор стоимости</h3>
+                <label for="rate">Услуга и цена за час</label>
+                <select id="rate" name="rate">
+                    <option value="2000">Запись вокала, 2 000 ₽</option>
+                    <option value="3000">С инженером, 3 000 ₽</option>
+                    <option value="4000">Расширенная сессия, 4 000 ₽</option>
+                </select>
+                <label for="hours">Количество часов</label>
+                <input id="hours" name="hours" type="number" min="1" max="100" step="1" value="3" required aria-describedby="calculator-message">
+                <button class="button" type="submit">Рассчитать</button>
+                <p class="result">Итого: <output id="total">не рассчитано</output></p>
+                <p class="message" id="calculator-message" role="status">Введите от 1 до 100 целых часов.</p>
+            </form>
+        </section>
+
+        <section class="section" id="faq" aria-labelledby="faq-title">
+            <h2 id="faq-title">Частые вопросы</h2>
+            <div class="faq-item">
+                <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-1">Нужно ли бронировать время заранее?</button></h3>
+                <p class="faq-answer" id="answer-1" hidden>Да, время сессии согласовывают заранее, чтобы подготовить оборудование и выделить нужное количество часов. Демонстрационная форма на этом сайте не создаёт бронь.</p>
+            </div>
+            <div class="faq-item">
+                <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-2">Можно ли прийти со своим битом?</button></h3>
+                <p class="faq-answer" id="answer-2" hidden>Можно использовать свой бит в формате WAV или другом качественном формате. Перед записью убедитесь, что у вас есть право использовать эту музыку.</p>
+            </div>
+            <div class="faq-item">
+                <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-3">Можно ли записать трек с нуля?</button></h3>
+                <p class="faq-answer" id="answer-3" hidden>Работу можно начать с идеи и демозаписи. Создание музыки, аранжировку и текст нужно обсуждать отдельно, поскольку почасовые тарифы относятся к сессии записи.</p>
+            </div>
+            <div class="faq-item">
+                <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-4">Сколько времени занимает запись?</button></h3>
+                <p class="faq-answer" id="answer-4" hidden>Для подготовленного трека можно ориентироваться на два или три часа. Продолжительность зависит от сложности партий и количества дублей; сведение и мастеринг требуют отдельного времени.</p>
+            </div>
+        </section>
+
+        <section class="section contacts" id="contacts" aria-labelledby="contacts-title">
+            <div>
+                <h2 id="contacts-title">Контакты и форма записи</h2>
+                <p>Это учебный сайт вымышленной студии. Настоящих контактных данных здесь нет.</p>
+                <p>Вы можете проверить заполнение формы. Данные не отправляются, а запись в студию не создаётся.</p>
+            </div>
+            <form id="contact-form" novalidate>
+                <label for="name">Имя</label>
+                <input id="name" name="name" type="text" placeholder="Ваше имя" autocomplete="given-name" minlength="2" maxlength="60" required aria-describedby="contact-message">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" maxlength="120" required aria-describedby="contact-message">
+                <button class="button" type="submit">Отправить</button>
+                <p class="message" id="contact-message" role="status">Заполните оба поля.</p>
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer container">
+        <p>© 2026 NOISE ROOM. Автор: Георгий Терещук.</p>
+        <nav aria-label="Навигация в подвале">
+            <a href="#home">Главная</a>
+            <a href="#services">Услуги</a>
+            <a href="#studio">Студия</a>
+            <a href="#prices">Цены</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
+        <p class="credits">Фотографии с Unsplash:
+            <a href="https://unsplash.com/photos/recording-studio-mixing-console-with-people-in-background-bAu3atZmiIg">Elijah Crouch</a>,
+            <a href="https://unsplash.com/photos/a-sound-mixing-console-in-a-recording-studio-JMVDrEfp9Q0">Emily Lewis</a>,
+            <a href="https://unsplash.com/photos/silver-microphone-near-audio-mixer-xPugU5J5ePc">Jacek Dylag</a> и
+            <a href="https://unsplash.com/photos/a-recording-studio-with-a-microphone-and-keyboard-gGhHU8Ji7Gs">TStudio_lv</a>.
+            <a href="https://unsplash.com/license">Условия использования</a>.
+        </p>
+    </footer>
+</body>
+</html>
