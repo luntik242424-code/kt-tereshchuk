@@ -83,18 +83,6 @@ document.querySelector('#previous').addEventListener('click', function () {
 const cards = document.querySelectorAll('.service-card');
 
 cards.forEach(function (card) {
-    card.addEventListener('mouseenter', function () {
-        if (window.matchMedia('(hover: hover)').matches) {
-            card.classList.add('flipped');
-            card.setAttribute('aria-pressed', 'true');
-        }
-    });
-    card.addEventListener('mouseleave', function () {
-        if (window.matchMedia('(hover: hover)').matches) {
-            card.classList.remove('flipped');
-            card.setAttribute('aria-pressed', 'false');
-        }
-    });
     card.addEventListener('click', function () {
         card.classList.toggle('flipped');
         card.setAttribute('aria-pressed', card.classList.contains('flipped'));

@@ -839,6 +839,13 @@ select {
     text-decoration: underline;
     text-underline-offset: 3px;
 }
+/* Наведение на компьютере, на телефоне работает нажатие */
+@media (hover: hover) {
+    .service-card:hover .card-inner {
+        transform: rotateY(180deg);
+    }
+}
+
 /* Планшеты */
 @media (max-width: 1100px) {
     .container {
